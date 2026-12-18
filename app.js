@@ -1,6 +1,6 @@
 const $ = (s) => document.querySelector(s);
 const TEXT_MODEL = "gemini-3.5-flash-lite";
-const TTS_MODEL = "gemini-3.5-flash-lite"
+const TTS_MODELS = ["gemini-2.5-flash-preview-tts", "gemini-3.1-flash-tts-preview"];
 
 const MODE_DESC = {
   studio1:
@@ -226,14 +226,28 @@ $("#btnTTS").onclick = async () => {
   $("#btnTTS").disabled = true;
   $("#ttsStatus").textContent = "Membuat suara...";
   try {
-    const json = await gemini(TTS_MODEL, {
+    const body = {
       contents: [{ parts: [{ text: `${$("#voStyle").value} ${text}` }] }],
       generationConfig: {
         responseModalities: ["AUDIO"],
         speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: $("#voVoice").value } } },
       },
-    });
-    const b64 = json.candidates[0].content.parts[0].inlineData.data;
+    };
+    let audio = null;
+    let lastErr = "tidak ada audio";
+    for (const m of TTS_MODELS) {
+      try {
+        const json = await gemini(m, body);
+        const parts = json.candidates?.[0]?.content?.parts || [];
+        audio = parts.map((p) => p.inlineData || p.inline_data).find((x) => x && x.data);
+        if (audio) break;
+        lastErr = json.candidates?.[0]?.finishReason || json.promptFeedback?.blockReason || "tidak ada audio";
+      } catch (err) {
+        lastErr = err.message;
+      }
+    }
+    if (!audio) throw new Error(lastErr);
+    const b64 = audio.data;
     const bin = atob(b64);
     const pcm = new Uint8Array(bin.length);
     for (let i = 0; i < bin.length; i++) pcm[i] = bin.charCodeAt(i);
