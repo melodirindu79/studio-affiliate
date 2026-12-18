@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STUDIO AFFILIATE PAK BOSS</title>
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#ffc94d">
+</head>
+<body>
+<header>
+  <h1>🎬 STUDIO AFFILIATE PAK BOSS</h1>
+  <details class="key-box">
+    <summary>🔑 Pengaturan API Key Gemini</summary>
+    <p class="hint">Key dibuat di AI Studio. Disimpan hanya di browser Anda, tidak dikirim ke tempat lain selain Google.</p>
+    <div class="row">
+      <input type="password" id="apiKey" placeholder="Tempel API key di sini" autocomplete="off">
+      <button id="toggleKey" type="button">Lihat</button>
+      <button id="saveKey" type="button">Simpan</button>
+      <button id="clearKey" type="button" class="ghost">Hapus</button>
+    </div>
+    <p id="keyStatus" class="hint"></p>
+  </details>
+</header>
+
+<nav class="tabs">
+  <button class="tab active" data-tab="t1">1. Produk &amp; Naskah</button>
+  <button class="tab" data-tab="t2">2. Prompt Scene</button>
+  <button class="tab" data-tab="t3">3. Voice Over</button>
+  <button class="tab" data-tab="t4">4. Cover &amp; Caption</button>
+</nav>
+
+<main>
+  <section id="t1" class="panel active">
+    <label>Foto produk (1 sampai 5 gambar)</label>
+    <input type="file" id="files" accept="image/*" multiple>
+    <div id="thumbs" class="thumbs"></div>
+
+    <label>Mode review</label>
+    <select id="mode">
+      <option value="studio1">Studio 1 (meja kayu cokelat)</option>
+      <option value="studio2">Studio 2 (meja putih, etalase BOSS AUDIO 88)</option>
+      <option value="outdoor">Outdoor (latar tanaman hijau)</option>
+    </select>
+
+    <label>Jumlah scene (1 sampai 10, tiap scene 10 detik)</label>
+    <input type="number" id="sceneCount" min="1" max="10" value="5">
+
+    <label>Nama produk (opsional)</label>
+    <input type="text" id="namaProduk" placeholder="Kosongkan jika ingin dibaca AI dari foto">
+
+    <label>Topik / judul video (opsional, AI bisa membuatkan)</label>
+    <input type="text" id="topik" placeholder="Kosongkan agar diisi AI">
+
+    <label>Keunggulan produk (opsional, tambahkan sendiri jika perlu)</label>
+    <textarea id="keunggulan" rows="3" placeholder="Satu keunggulan per baris. Kosongkan agar diisi AI."></textarea>
+
+    <button id="btnGenerate" class="primary">✨ Buat Konten</button>
+    <p id="status" class="hint"></p>
+
+    <div id="naskahWrap" class="hidden">
+      <label>Naskah (bisa diedit)</label>
+      <textarea id="naskah" rows="8"></textarea>
+    </div>
+  </section>
+
+  <section id="t2" class="panel">
+    <p class="hint">Belum ada scene. Buat konten dulu di tab 1.</p>
+    <div id="scenes"></div>
+  </section>
+
+  <section id="t3" class="panel">
+    <label>Naskah voice over</label>
+    <textarea id="voText" rows="8" placeholder="Terisi otomatis dari tab 1"></textarea>
+    <label>Suara</label>
+    <select id="voVoice">
+      <option value="Kore">Kore (tegas)</option>
+      <option value="Puck">Puck (ceria)</option>
+      <option value="Charon">Charon (informatif)</option>
+      <option value="Zephyr">Zephyr (cerah)</option>
+      <option value="Fenrir">Fenrir (bersemangat)</option>
+      <option value="Aoede">Aoede (santai)</option>
+    </select>
+    <label>Gaya bicara</label>
+    <input type="text" id="voStyle" value="Bicara dalam bahasa Indonesia dengan semangat, jelas, dan meyakinkan seperti reviewer produk:">
+    <button id="btnTTS" class="primary">🔊 Buat Suara</button>
+    <p id="ttsStatus" class="hint"></p>
+    <audio id="player" controls class="hidden"></audio>
+    <a id="dlAudio" class="hidden" download="voice-over.wav">⬇ Unduh WAV</a>
+  </section>
+
+  <section id="t4" class="panel">
+    <label>Teks cover</label>
+    <textarea id="coverText" rows="2"></textarea>
+    <label>Prompt gambar cover</label>
+    <textarea id="coverPrompt" rows="5"></textarea>
+    <button class="copy" data-target="coverPrompt">Salin prompt cover</button>
+    <label>Caption</label>
+    <textarea id="caption" rows="5"></textarea>
+    <button class="copy" data-target="caption">Salin caption</button>
+    <label>Hashtag</label>
+    <textarea id="hashtag" rows="2"></textarea>
+    <button class="copy" data-target="hashtag">Salin hashtag</button>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
