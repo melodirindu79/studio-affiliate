@@ -30,3 +30,4 @@ button:disabled{opacity:.5}
 .scene h3{margin:0 0 4px;color:#ffc94d;font-size:15px}
 audio{width:100%;margin-top:12px}
 #dlAudio{display:block;margin-top:8px;color:#ffc94d}
+.hidden{display:none!important}
