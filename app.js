@@ -1,6 +1,6 @@
 const $ = (s) => document.querySelector(s);
 const TEXT_MODEL = "gemini-2.5-flash";
-const TTS_MODEL = "gemini-2.5-flash-preview-tts";
+const TTS_MODEL = "gemini-3.5-flash-lite"
 
 const MODE_DESC = {
   studio1:
