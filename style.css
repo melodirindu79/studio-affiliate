@@ -31,3 +31,5 @@ button:disabled{opacity:.5}
 audio{width:100%;margin-top:12px}
 #dlAudio{display:block;margin-top:8px;color:#ffc94d}
 .hidden{display:none!important}
+h1{display:flex;align-items:center;gap:10px}
+.logo{width:44px;height:44px;border-radius:50%}
